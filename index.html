@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>向榜样致敬：巴菲特的四次伟大决策 · 互动故事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+--green-950: #0a2018;
+--green-900: #0e2a1f;
+--green-800: #123528;
+--green-700: #1a4634;
+--green-600: #256049;
+--gold: #c9a227;
+--gold-bright: #e8c95a;
+--gold-dim: #8a7220;
+--paper: #f3ecd9;
+--ink: #efe9d8;
+--ink-dim: rgba(239, 233, 216, 0.62);
+--ink-faint: rgba(239, 233, 216, 0.38);
+--line: rgba(201, 162, 39, 0.35);
+--serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+--sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent;}
+html, body { height: 100%;}
+body {
+margin: 0;
+background: #05120d;
+font-family: var(--sans);
+color: var(--ink);
+}
+button { font-family: inherit; cursor: pointer; min-height: 44px;}
+
+/* ---------- App frame ---------- */
+.app {
+position: relative;
+max-width: 480px;
+margin: 0 auto;
+height: 100dvh;
+overflow: hidden;
+background: var(--green-950);
+box-shadow: 0 0 60px rgba(0,0,0,0.6);
+}
+@media (min-width: 560px) {
+body { background: radial-gradient(120% 90% at 50% 0%, #0d2b1f 0%, #05120d 70%);}
+}
+.screen { position: absolute; inset: 0; display: none; flex-direction: column;}
+.screen.active { display: flex;}
+
+/* ================= COVER ================= */
+#cover {
+background:
+radial-gradient(130% 60% at 50% -10%, rgba(201,162,39,0.16) 0%, transparent 60%),
+linear-gradient(180deg, #0e2c20 0%, var(--green-950) 55%, #071a12 100%);
+overflow-y: auto;
+padding: calc(20px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));
+}
+.cover-kicker {
+text-align: center;
+font-size: 12px;
+letter-spacing: 0.5em;
+text-indent: 0.5em;
+color: var(--gold);
+margin: 10px 0 14px;
+}
+.cover-rule { display: flex; align-items: center; gap: 12px; margin: 0 auto 20px; max-width: 300px;}
+.cover-rule::before,.cover-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim));}
+.cover-rule::after { background: linear-gradient(90deg, var(--gold-dim), transparent);}
+.cover-rule span { color: var(--gold); font-size: 13px;}
+h1.cover-title {
+font-family: var(--serif);
+font-weight: 900;
+font-size: 30px;
+line-height: 1.45;
+text-align: center;
+margin: 0 0 8px;
+color: var(--paper);
+}
+h1.cover-title em { font-style: normal; color: var(--gold-bright);}
+.cover-sub {
+text-align: center;
+font-size: 13.5px;
+color: var(--ink-dim);
+line-height: 1.7;
+margin: 0 0 26px;
+}
+.chapters { display: flex; flex-direction: column; gap: 10px;}
+.chapter {
+display: flex; align-items: center; gap: 14px;
+width: 100%;
+text-align: left;
+border: 1px solid var(--line);
+border-radius: 10px;
+padding: 13px 16px;
+background: rgba(255,255,255,0.03);
+color: var(--ink);
+}
+.chapter.num {
+font-family: var(--serif);
+font-size: 24px; font-weight: 900;
+color: var(--gold);
+min-width: 30px; text-align: center;
+line-height: 1;
+}
+.chapter.meta { flex: 1; min-width: 0;}
+.chapter.name { font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.4;}
+.chapter.year { font-size: 12px; color: var(--ink-dim); margin-top: 2px; letter-spacing: 0.08em;}
+.chapter.tag {
+font-size: 11px; letter-spacing: 0.12em;
+padding: 5px 9px; border-radius: 999px;
+white-space: nowrap;
+}
+.chapter.playable { background: linear-gradient(135deg, rgba(201,162,39,0.16), rgba(201,162,39,0.04)); border-color: var(--gold);}
+.chapter.playable.tag { background: var(--gold); color: #221a02; font-weight: 700;}
+.chapter.playable:active { transform: scale(0.99);}
+.chapter.locked { opacity: 0.5; cursor: default;}
+.chapter.locked.num { color: var(--ink-faint);}
+.chapter.locked.tag { border: 1px solid var(--ink-faint); color: var(--ink-dim);}
+.chapter.skipped { opacity: 0.45; cursor: default;}
+.chapter.skipped .num { color: var(--ink-faint);}
+.chapter.skipped .name { text-decoration: line-through; text-decoration-color: rgba(239,233,216,0.5);}
+.chapter.skipped .tag { border: 1px solid var(--ink-faint); color: var(--ink-dim);}
+.cover-howto {
+margin: 22px 2px 0;
+font-size: 12.5px; line-height: 1.8; color: var(--ink-dim);
+border-top: 1px dashed rgba(201,162,39,0.3);
+padding-top: 14px;
+}
+.cover-footer {
+margin-top: 20px;
+text-align: center;
+font-size: 12px; line-height: 1.9; color: var(--ink-dim);
+border: 1px solid rgba(201,162,39,0.25);
+border-radius: 10px;
+padding: 12px 10px;
+background: rgba(0,0,0,0.25);
+}
+.cover-footer b { color: var(--gold-bright); font-weight: 700;}
+
+/* ================= GAME ================= */
+#game { background: var(--green-950);}
+.game-top {
+display: flex; align-items: center; justify-content: space-between;
+padding: calc(10px + env(safe-area-inset-top)) 14px 8px;
+z-index: 5;
+}
+.game-top.ch-name { font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: var(--paper); letter-spacing: 0.04em;}
+.top-actions { display: flex; align-items: center; gap: 8px;}
+.endings-badge {
+font-size: 12px; color: var(--gold-bright);
+border: 1px solid var(--line); border-radius: 999px;
+padding: 6px 11px; background: rgba(0,0,0,0.3);
+white-space: nowrap;
+}
+.ghost-btn {
+background: rgba(0,0,0,0.3); color: var(--ink-dim);
+border: 1px solid rgba(239,233,216,0.2); border-radius: 999px;
+font-size: 12px; padding: 6px 12px; min-height: 36px;
+}
+
+/* Scene stage */
+.stage {
+position: relative;
+flex: 1;
+margin: 2px 14px 0;
+border-radius: 14px;
+overflow: hidden;
+border: 1px solid rgba(201,162,39,0.22);
+transition: background 0.9s ease;
+cursor: pointer;
+}
+.stage::after {
+content: "";
+position: absolute; inset: 0;
+background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,0.025) 46px 47px);
+pointer-events: none;
+}
+.stage.mood-panic { background: linear-gradient(165deg, #33161a 0%, #1c2420 45%, #0a2018 100%);}
+.stage.mood-office { background: linear-gradient(165deg, #274435 0%, #16382a 50%, #0a2018 100%);}
+.stage.mood-warm { background: linear-gradient(165deg, #4a3418 0%, #2c2a17 48%, #0d2318 100%);}
+.stage.mood-rising { background: linear-gradient(165deg, #6d5516 0%, #2e4a26 52%, #0d2a1c 100%);}
+.stage.mood-ending { background: linear-gradient(165deg, #20313d 0%, #14261f 55%, #0a2018 100%);}
+.stage.mood-tense { background: linear-gradient(165deg, #452a10 0%, #28231a 50%, #0a2018 100%);}
+.stage.mood-cold { background: linear-gradient(165deg, #3d4650 0%, #33302a 48%, #14231a 100%);}
+.stage.mood-steady { background: linear-gradient(165deg, #2c4638 0%, #1d3a2a 50%, #0a2018 100%);}
+.stage.mood-tech { background: linear-gradient(165deg, #5a646e 0%, #333b42 48%, #121a1d 100%);}
+/* Plunging price chart (scene 2 background visual) */
+.stage-chart {
+position: absolute; inset: 0;
+opacity: 0; transition: opacity 0.8s ease;
+pointer-events: none;
+}
+.stage-chart.show { opacity: 1;}
+.stage-chart svg { width: 100%; height: 100%; display: block;}
+.chart-line {
+stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.stage-chart.show.chart-line { animation: chartDraw 1.6s ease 0.25s forwards;}
+@keyframes chartDraw { to { stroke-dashoffset: 0;}}
+.chart-tag {
+position: absolute;
+font-family: var(--serif); font-weight: 900;
+font-size: 15px; letter-spacing: 0.04em;
+padding: 3px 9px; border-radius: 6px;
+background: rgba(5, 14, 10, 0.72);
+}
+.chart-tag.hi { left: 6%; top: 7%; color: var(--gold-bright); border: 1px solid rgba(232,201,90,0.45);}
+.chart-tag.lo { right: 6%; bottom: 8%; color: #ff9d8a; border: 1px solid rgba(232,96,76,0.55);}
+.chart-tag.start { left: 4%; bottom: 16%; color: var(--ink); border: 1px solid rgba(239,233,216,0.4); font-size: 12.5px; white-space: nowrap;}
+.chart-tag.end { right: 4%; top: 5%; color: var(--gold-bright); border: 1px solid rgba(232,201,90,0.55); font-size: 12.5px; white-space: nowrap;}
+.chart-cap {
+position: absolute; left: 4%; top: 5%;
+font-size: 11px; letter-spacing: 0.12em; color: var(--ink-dim);
+background: rgba(5, 14, 10, 0.6); padding: 3px 8px; border-radius: 6px;
+white-space: nowrap;
+}
+.chart-year {
+position: absolute; bottom: 3%; transform: translateX(-50%);
+font-size: 11px; letter-spacing: 0.05em; color: var(--ink-dim); white-space: nowrap;
+}
+.stage-visual { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none;}
+.stage-visual.show { opacity: 1;}
+.stage-visual svg { width: 100%; height: 100%; display: block;}
+.stage-visual.show.chart-line { animation: chartDraw 1.6s ease 0.25s forwards;}
+.funds-src {
+position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%);
+font-family: var(--serif); font-weight: 900; font-size: 14px; letter-spacing: 0.06em;
+color: #221a02; background: var(--gold);
+padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+}
+.funds-dest {
+position: absolute; max-width: 34%;
+background: rgba(5, 14, 10, 0.78);
+border: 1px solid rgba(232,201,90,0.55); border-radius: 8px;
+padding: 7px 10px; text-align: center;
+}
+.funds-dest b { display: block; font-family: var(--serif); font-weight: 900; font-size: 15px; color: var(--gold-bright); line-height: 1.3;}
+.funds-dest span { display: block; font-size: 10.5px; color: var(--ink-dim); margin-top: 3px; line-height: 1.45;}
+.funds-dest.d1 { left: 3%; top: 5%;}
+.funds-dest.d2 { left: 50%; top: 2%; transform: translateX(-50%);}
+.funds-dest.d3 { right: 3%; top: 5%;}
+.coke-pin { position: absolute; width: 26px; height: 39px; transform: translate(-50%, -100%) scale(0); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.45));}
+.coke-pin svg { width: 100%; height: 100%;}
+.stage-visual.show.coke-pin { animation: pinPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;}
+@keyframes pinPop { to { transform: translate(-50%, -100%) scale(1);}}
+/* Apple ecosystem visual (chapter 4) */
+.eco-grid {
+position: absolute; inset: 0;
+display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+padding: 30px 20px;
+align-content: center;
+}
+.eco-cell {
+border: 1px solid rgba(232,201,90,0.45);
+background: rgba(5, 14, 10, 0.66);
+border-radius: 12px;
+padding: 16px 8px 13px;
+text-align: center;
+opacity: 0; transform: translateY(10px) scale(0.96);
+}
+.stage-visual.show .eco-cell { animation: ecoIn 0.5s ease forwards;}
+@keyframes ecoIn { to { opacity: 1; transform: none;}}
+.eco-cell svg { width: 42px; height: 42px;}
+.eco-name { font-family: var(--serif); font-weight: 700; font-size: 13.5px; color: var(--paper); margin-top: 8px; line-height: 1.4;}
+.eco-tag {
+display: inline-block; margin-top: 7px;
+font-size: 11px; letter-spacing: 0.25em; text-indent: 0.25em;
+color: #221a02; background: var(--gold);
+border-radius: 999px; padding: 3px 11px; font-weight: 700;
+}
+.stage-inner {
+position: absolute; inset: 0;
+display: flex; flex-direction: column; justify-content: center;
+padding: 26px 24px;
+animation: stageIn 0.7s ease both;
+}
+.stage.visual-focus .stage-inner { display: none; }
+@keyframes stageIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: none;}}
+.stage-year {
+font-family: var(--serif);
+font-size: clamp(64px, 20vw, 96px);
+font-weight: 900;
+line-height: 1;
+color: transparent;
+-webkit-text-stroke: 1.5px rgba(232,201,90,0.55);
+letter-spacing: 0.02em;
+}
+.stage-loc { font-size: 13px; letter-spacing: 0.3em; color: var(--gold-bright); margin: 14px 0 8px;}
+.stage-head {
+font-family: var(--serif);
+font-size: clamp(24px, 7vw, 32px);
+font-weight: 900; line-height: 1.35; color: var(--paper);
+margin: 0;
+}
+.stage-note { margin-top: 12px; font-size: 13px; line-height: 1.75; color: var(--ink-dim); max-width: 30em;}
+
+/* Choices */
+.choices {
+display: none;
+flex-direction: column; gap: 10px;
+padding: 14px 14px 4px;
+z-index: 6;
+}
+.choices.show { display: flex; animation: stageIn 0.45s ease both;}
+.choices.q { font-size: 12px; letter-spacing: 0.25em; color: var(--gold); text-align: center; margin-bottom: 2px;}
+.choice-btn {
+display: flex; align-items: center; gap: 12px;
+width: 100%; text-align: left;
+background: linear-gradient(135deg, rgba(201,162,39,0.14), rgba(255,255,255,0.03));
+border: 1px solid var(--gold-dim);
+border-radius: 10px;
+color: var(--paper);
+font-size: 15.5px; line-height: 1.5;
+padding: 13px 15px;
+}
+.choice-btn.letter {
+font-family: var(--serif); font-weight: 900; color: var(--gold-bright);
+border: 1px solid var(--gold-dim); border-radius: 50%;
+width: 28px; height: 28px; flex: none;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px;
+}
+.choice-btn:active { background: rgba(201,162,39,0.3);}
+.choice-btn.seen { opacity: 0.55;}
+.choice-btn.seen.seen-mark { margin-left: auto; font-size: 11px; color: var(--gold-bright); white-space: nowrap;}
+
+/* Dialogue box */
+.dialogue {
+position: relative;
+margin: 12px 14px calc(14px + env(safe-area-inset-bottom));
+background: linear-gradient(180deg, rgba(10,32,24,0.92), rgba(7,22,16,0.96));
+border: 1px solid var(--line);
+border-radius: 12px;
+padding: 22px 18px 16px;
+min-height: 148px;
+cursor: pointer;
+z-index: 5;
+}
+.speaker {
+position: absolute; top: -13px; left: 14px;
+font-family: var(--serif); font-weight: 700; font-size: 13.5px;
+background: var(--gold); color: #221a02;
+padding: 4px 14px; border-radius: 6px;
+letter-spacing: 0.1em;
+}
+.speaker.narrator { background: #33523f; color: var(--paper);}
+.dlg-text { font-size: 16.5px; line-height: 1.85; color: var(--ink); min-height: 84px; margin: 0;}
+.dlg-next {
+position: absolute; right: 14px; bottom: 10px;
+color: var(--gold-bright); font-size: 13px;
+animation: bob 1.2s ease-in-out infinite;
+}
+@keyframes bob { 0%,100% { transform: translateY(0); opacity: 0.55;} 50% { transform: translateY(3px); opacity: 1;}}
+@media (prefers-reduced-motion: reduce) {
+.dlg-next { animation: none;}
+.stage-inner,.choices.show { animation: none;}
+.stage-chart.show.chart-line { animation: none; stroke-dashoffset: 0;}
+.stage-visual.show.chart-line { animation: none; stroke-dashoffset: 0;}
+.stage-visual.show.coke-pin { animation: none; transform: translate(-50%, -100%) scale(1);}
+.stage-visual.show .eco-cell { animation: none; opacity: 1; transform: none;}
+}
+
+/* ============ ENDING / CONCLUSION overlays ============ */
+.overlay {
+position: absolute; inset: 0; z-index: 20;
+display: none;
+overflow-y: auto;
+padding: calc(26px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
+background: linear-gradient(180deg, rgba(7,20,14,0.97), rgba(10,32,24,0.99));
+}
+.overlay.show { display: block; animation: stageIn 0.5s ease both;}
+.ov-kicker { font-size: 11.5px; letter-spacing: 0.4em; color: var(--gold); text-align: center; margin-bottom: 12px;}
+.ov-title { font-family: var(--serif); font-weight: 900; font-size: 25px; text-align: center; color: var(--paper); margin: 0 0 6px; line-height: 1.4;}
+.ov-count { text-align: center; font-size: 12.5px; color: var(--ink-dim); margin-bottom: 20px;}
+.ov-count b { color: var(--gold-bright);}
+.ov-body p { font-size: 15.5px; line-height: 1.95; color: var(--ink); margin: 0 0 12px;}
+.lesson {
+margin: 18px 0 24px;
+border: 1px solid var(--gold-dim);
+border-radius: 10px;
+padding: 15px 16px;
+background: rgba(201,162,39,0.08);
+}
+.lesson.lesson-label { font-size: 11px; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 7px;}
+.lesson p { font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--gold-bright); margin: 0; font-weight: 700;}
+.conclusion-text {
+font-family: var(--serif); font-weight: 700;
+font-size: 19px; line-height: 2;
+color: var(--paper);
+text-align: center;
+margin: 8px 0 20px;
+}
+.conclusion-second {
+font-family: var(--serif); font-weight: 700;
+font-size: 16.5px; line-height: 1.9;
+color: var(--gold-bright);
+text-align: center;
+margin: -6px 0 20px;
+}
+.source-line { font-size: 11.5px; line-height: 1.8; color: var(--ink-faint); margin: 0 0 24px;}
+.fact-block {
+margin: 4px 0 20px;
+border: 1px solid var(--gold-dim);
+border-radius: 10px;
+padding: 15px 16px;
+background: rgba(201,162,39,0.06);
+text-align: left;
+}
+.fact-block .fact-title { font-size: 11px; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 8px;}
+.fact-block p { font-size: 14px; line-height: 1.9; color: var(--ink); margin: 0;}
+.ov-actions { display: flex; flex-direction: column; gap: 10px;}
+.btn-primary {
+background: var(--gold); color: #221a02;
+border: none; border-radius: 10px;
+font-size: 15.5px; font-weight: 700;
+padding: 13px 16px; width: 100%;
+}
+.btn-primary:active { background: var(--gold-bright);}
+.btn-ghost {
+background: transparent; color: var(--ink);
+border: 1px solid rgba(239,233,216,0.35); border-radius: 10px;
+font-size: 15px; padding: 12px 16px; width: 100%;
+}
+.teaser {
+margin: 22px 0 0; text-align: center;
+font-size: 13px; line-height: 1.9; color: var(--ink-dim);
+border-top: 1px dashed rgba(201,162,39,0.3); padding-top: 16px;
+}
+.teaser b { color: var(--gold-bright); font-family: var(--serif);}
+.teaser.link { cursor: pointer;}
+.teaser.link b { text-decoration: underline; text-underline-offset: 4px;}
+.finale {
+margin: 22px 0 0; text-align: left;
+border: 1px solid var(--gold-dim); border-radius: 10px;
+padding: 16px 18px;
+background: rgba(201,162,39,0.07);
+}
+.finale .finale-title { font-size: 11px; letter-spacing: 0.3em; color: var(--gold); text-align: center; margin-bottom: 12px;}
+.finale p { font-size: 14.5px; line-height: 1.9; color: var(--ink); margin: 0 0 6px;}
+.finale p:last-child { margin-bottom: 0;}
+.finale p b { font-family: var(--serif); color: var(--gold-bright); white-space: nowrap;}
+.end-dots { display: flex; justify-content: center; gap: 8px; margin: 4px 0 20px;}
+.end-dots i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--gold-dim); display: block;}
+.end-dots i.got { background: var(--gold);}
+
+/* ============ UNLOCK overlay ============ */
+.unlock-box {
+max-width: 320px; margin: 12vh auto 0;
+border: 1px solid var(--gold-dim); border-radius: 12px;
+background: rgba(201,162,39,0.06);
+padding: 22px 20px 18px; text-align: center;
+}
+.unlock-box .ov-title { font-size: 21px; }
+.unlock-date { font-size: 13px; color: var(--ink-dim); line-height: 1.8; margin: 0 0 16px; }
+.unlock-input {
+width: 100%; text-align: center;
+font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-indent: 0.12em;
+color: var(--paper); background: rgba(0,0,0,0.35);
+border: 1px solid var(--line); border-radius: 10px;
+padding: 12px 8px; margin-bottom: 10px; outline: none;
+}
+.unlock-input:focus { border-color: var(--gold); }
+.unlock-err { min-height: 20px; font-size: 12.5px; color: #ff9d8a; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ================= COVER ================= -->
+<section class="screen active" id="cover">
+<p class="cover-kicker">纪 念 特 别 策 划</p>
+<div class="cover-rule"><span>◆</span></div>
+<h1 class="cover-title">向榜样致敬<br />巴菲特的<em>四次伟大决策</em></h1>
+<p class="cover-sub">一段互动故事 · 你来替他做选择<br />选错了也没关系——看看「假如」会发生什么</p>
+
+<div class="chapters" id="chapterList">
+<button class="chapter playable" data-ch="1">
+<span class="num">1</span>
+<span class="meta">
+<span class="name">别人恐慌的美国运通</span>
+<span class="year" style="display:block">1964 · 沙拉油丑闻</span>
+</span>
+<span class="tag">开始故事</span>
+</button>
+<button class="chapter playable" data-ch="2">
+<span class="num">2</span>
+<span class="meta">
+<span class="name">巴菲特与他的可口可乐</span>
+<span class="year" style="display:block">1988 · 持有期限，是永远</span>
+</span>
+<span class="tag">开始故事</span>
+</button>
+<button class="chapter playable" data-ch="3">
+<span class="num">3</span>
+<span class="meta">
+<span class="name">别人不敢碰的中国石油</span>
+<span class="year" style="display:block">2003 · 没见一面，只读了年报</span>
+</span>
+<span class="tag">开始故事</span>
+</button>
+<button class="chapter playable" data-ch="4">
+<span class="num">4</span>
+<span class="meta">
+<span class="name">巴菲特与他的苹果</span>
+<span class="year" style="display:block">2016 · 85 岁那年，他改了坚持几十年的主意</span>
+</span>
+<span class="tag">开始故事</span>
+</button>
+</div>
+
+<p class="cover-howto">玩法：点击对话框逐句推进剧情，在关键时刻替巴菲特做决定。本章共 5 个结局——1 个真实结局，4 个「假如」结局，试着集齐它们。</p>
+
+<div class="cover-footer">
+YIS 全球金融与投资挑战<br />
+报名截止 <b>2026 年 12 月 7 日</b> · 选拔轮 <b>2026 年 12 月 13 日</b>
+</div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section class="screen" id="game">
+<div class="game-top">
+<span class="ch-name" id="chName">第一章 · 别人恐慌的美国运通</span>
+<span class="top-actions">
+<span class="endings-badge" id="endingsBadge">结局 0/5</span>
+<button class="ghost-btn" id="toCoverBtn">目录</button>
+</span>
+</div>
+
+<div class="stage mood-panic" id="stage">
+<div class="stage-chart" id="stageChart" aria-hidden="true">
+<svg viewBox="0 0 400 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e8604c" stop-opacity="0.30"/>
+<stop offset="1" stop-color="#e8604c" stop-opacity="0.02"/>
+</linearGradient>
+</defs>
+<g stroke="rgba(239,233,216,0.10)" stroke-width="1">
+<line x1="0" y1="60" x2="400" y2="60"/>
+<line x1="0" y1="120" x2="400" y2="120"/>
+<line x1="0" y1="180" x2="400" y2="180"/>
+</g>
+<path d="M8,34 L64,28 L116,42 L164,38 L206,66 L246,116 L286,148 L330,182 L392,204 L392,240 L8,240 Z" fill="url(#chartFill)"/>
+<path class="chart-line" pathLength="1" d="M8,34 L64,28 L116,42 L164,38 L206,66 L246,116 L286,148 L330,182 L392,204" fill="none" stroke="#e8604c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="8" cy="34" r="4" fill="#e8c95a"/>
+<circle cx="392" cy="204" r="4.5" fill="#e8604c"/>
+</svg>
+<span class="chart-tag hi">$64</span>
+<span class="chart-tag lo">$35</span>
+</div>
+<div class="stage-visual" id="stageDow" aria-hidden="true">
+<svg viewBox="0 0 400 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="dowFill" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e8604c" stop-opacity="0.30"/>
+<stop offset="1" stop-color="#e8604c" stop-opacity="0.02"/>
+</linearGradient>
+</defs>
+<g stroke="rgba(239,233,216,0.10)" stroke-width="1">
+<line x1="0" y1="60" x2="400" y2="60"/>
+<line x1="0" y1="120" x2="400" y2="120"/>
+<line x1="0" y1="180" x2="400" y2="180"/>
+</g>
+<path d="M8,56 L84,48 L148,60 L196,52 L216,62 L230,138 L244,186 L392,198 L392,240 L8,240 Z" fill="url(#dowFill)"/>
+<path class="chart-line" pathLength="1" d="M8,56 L84,48 L148,60 L196,52 L216,62 L230,138 L244,186 L392,198" fill="none" stroke="#e8604c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="8" cy="56" r="4" fill="#e8c95a"/>
+<circle cx="244" cy="186" r="4.5" fill="#e8604c"/>
+</svg>
+<span class="chart-tag hi">道琼斯指数 · 日线</span>
+<span class="chart-tag lo">1987.10.19 · 一天 −22.6%</span>
+</div>
+<div class="stage-visual" id="stageFunds" aria-hidden="true">
+<svg viewBox="0 0 400 240" preserveAspectRatio="none">
+<defs>
+<marker id="fundArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#e8c95a"/>
+</marker>
+</defs>
+<path d="M192,208 C150,150 100,110 66,74" fill="none" stroke="#e8c95a" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#fundArrow)" opacity="0.9"/>
+<path d="M200,204 C200,150 200,105 200,66" fill="none" stroke="#e8c95a" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#fundArrow)" opacity="0.9"/>
+<path d="M208,208 C250,150 300,110 334,74" fill="none" stroke="#e8c95a" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#fundArrow)" opacity="0.9"/>
+</svg>
+<div class="funds-dest d1"><b>杠杆收购</b><span>1988 · RJR Nabisco 约 250 亿美元，史上最大</span></div>
+<div class="funds-dest d2"><b>垃圾债券</b><span>高收益债券</span></div>
+<div class="funds-dest d3"><b>生物科技</b><span>概念股</span></div>
+<div class="funds-src">市场资金</div>
+</div>
+<div class="stage-visual" id="stageGlobe" aria-hidden="true">
+<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet">
+<g fill="rgba(232,201,90,0.06)" stroke="rgba(232,201,90,0.55)" stroke-width="1.5">
+<circle cx="200" cy="118" r="88"/>
+<ellipse cx="200" cy="118" rx="38" ry="88" fill="none"/>
+<ellipse cx="200" cy="118" rx="70" ry="88" fill="none"/>
+<line x1="121" y1="80" x2="279" y2="80"/>
+<line x1="121" y1="156" x2="279" y2="156"/>
+</g>
+</svg>
+<span class="coke-pin" style="left:31%;top:42%;animation-delay:0.15s"><svg viewBox="0 0 24 36"><path d="M9.5 1.5h5V7l2.8 4.6V31a3.5 3.5 0 0 1-3.5 3.5h-3.6A3.5 3.5 0 0 1 6.7 31V11.6L9.5 7z" fill="#d92c1f"/><path d="M6.7 19.5c1.8-1.7 3.5 1.7 5.3 0 1.8 1.7 3.5-1.7 5.3 0v5.5c-1.8 1.7-3.5-1.7-5.3 0-1.8-1.7-3.5 1.7-5.3 0z" fill="#ffffff" opacity="0.9"/></svg></span><span class="coke-pin" style="left:50%;top:26%;animation-delay:0.35s"><svg viewBox="0 0 24 36"><path d="M9.5 1.5h5V7l2.8 4.6V31a3.5 3.5 0 0 1-3.5 3.5h-3.6A3.5 3.5 0 0 1 6.7 31V11.6L9.5 7z" fill="#d92c1f"/><path d="M6.7 19.5c1.8-1.7 3.5 1.7 5.3 0 1.8 1.7 3.5-1.7 5.3 0v5.5c-1.8 1.7-3.5-1.7-5.3 0-1.8-1.7-3.5 1.7-5.3 0z" fill="#ffffff" opacity="0.9"/></svg></span><span class="coke-pin" style="left:67%;top:40%;animation-delay:0.55s"><svg viewBox="0 0 24 36"><path d="M9.5 1.5h5V7l2.8 4.6V31a3.5 3.5 0 0 1-3.5 3.5h-3.6A3.5 3.5 0 0 1 6.7 31V11.6L9.5 7z" fill="#d92c1f"/><path d="M6.7 19.5c1.8-1.7 3.5 1.7 5.3 0 1.8 1.7 3.5-1.7 5.3 0v5.5c-1.8 1.7-3.5-1.7-5.3 0-1.8-1.7-3.5 1.7-5.3 0z" fill="#ffffff" opacity="0.9"/></svg></span><span class="coke-pin" style="left:41%;top:62%;animation-delay:0.75s"><svg viewBox="0 0 24 36"><path d="M9.5 1.5h5V7l2.8 4.6V31a3.5 3.5 0 0 1-3.5 3.5h-3.6A3.5 3.5 0 0 1 6.7 31V11.6L9.5 7z" fill="#d92c1f"/><path d="M6.7 19.5c1.8-1.7 3.5 1.7 5.3 0 1.8 1.7 3.5-1.7 5.3 0v5.5c-1.8 1.7-3.5-1.7-5.3 0-1.8-1.7-3.5 1.7-5.3 0z" fill="#ffffff" opacity="0.9"/></svg></span><span class="coke-pin" style="left:59%;top:64%;animation-delay:0.95s"><svg viewBox="0 0 24 36"><path d="M9.5 1.5h5V7l2.8 4.6V31a3.5 3.5 0 0 1-3.5 3.5h-3.6A3.5 3.5 0 0 1 6.7 31V11.6L9.5 7z" fill="#d92c1f"/><path d="M6.7 19.5c1.8-1.7 3.5 1.7 5.3 0 1.8 1.7 3.5-1.7 5.3 0v5.5c-1.8 1.7-3.5-1.7-5.3 0-1.8-1.7-3.5 1.7-5.3 0z" fill="#ffffff" opacity="0.9"/></svg></span><span class="coke-pin" style="left:76%;top:58%;animation-delay:1.15s"><svg viewBox="0 0 24 36"><path d="M9.5 1.5h5V7l2.8 4.6V31a3.5 3.5 0 0 1-3.5 3.5h-3.6A3.5 3.5 0 0 1 6.7 31V11.6L9.5 7z" fill="#d92c1f"/><path d="M6.7 19.5c1.8-1.7 3.5 1.7 5.3 0 1.8 1.7 3.5-1.7 5.3 0v5.5c-1.8 1.7-3.5-1.7-5.3 0-1.8-1.7-3.5 1.7-5.3 0z" fill="#ffffff" opacity="0.9"/></svg></span>
+</div>
+<div class="stage-visual" id="stagePetro" aria-hidden="true">
+<svg viewBox="0 0 400 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="petroFill" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e8c95a" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#e8c95a" stop-opacity="0.02"/>
+</linearGradient>
+</defs>
+<g stroke="rgba(239,233,216,0.10)" stroke-width="1">
+<line x1="0" y1="60" x2="400" y2="60"/>
+<line x1="0" y1="120" x2="400" y2="120"/>
+<line x1="0" y1="180" x2="400" y2="180"/>
+</g>
+<path d="M30,195 L98,172 L166,168 L234,146 L302,114 L370,36 L370,240 L30,240 Z" fill="url(#petroFill)"/>
+<path class="chart-line" pathLength="1" d="M30,195 L98,172 L166,168 L234,146 L302,114 L370,36" fill="none" stroke="#e8c95a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="30" cy="195" r="4" fill="#e8c95a"/>
+<circle cx="98" cy="172" r="3" fill="#e8c95a"/>
+<circle cx="166" cy="168" r="3" fill="#e8c95a"/>
+<circle cx="234" cy="146" r="3" fill="#e8c95a"/>
+<circle cx="302" cy="114" r="3" fill="#e8c95a"/>
+<circle cx="370" cy="36" r="4.5" fill="#e8c95a"/>
+</svg>
+<span class="chart-cap">中石油 H 股 · 年度最高价（港元）</span>
+<span class="chart-tag start">巴菲特买入：约 1.6 港元</span>
+<span class="chart-tag end">2007 年高点：20.25 港元</span>
+<span class="chart-year" style="left:7.5%">2002</span>
+<span class="chart-year" style="left:24.5%">2003</span>
+<span class="chart-year" style="left:41.5%">2004</span>
+<span class="chart-year" style="left:58.5%">2005</span>
+<span class="chart-year" style="left:75.5%">2006</span>
+<span class="chart-year" style="left:92.5%">2007</span>
+</div>
+<div class="stage-visual" id="stageEco" aria-hidden="true">
+<div class="eco-grid">
+<div class="eco-cell" style="animation-delay:0.15s">
+<svg viewBox="0 0 48 48" fill="none" stroke="#e8c95a" stroke-width="2" stroke-linecap="round"><rect x="17" y="5" width="14" height="38" rx="3"/><line x1="21" y1="10" x2="27" y2="10"/><line x1="22" y1="37" x2="26" y2="37"/></svg>
+<div class="eco-name">iPhone 手机娱乐</div>
+<span class="eco-tag">手游</span>
+</div>
+<div class="eco-cell" style="animation-delay:0.45s">
+<svg viewBox="0 0 48 48" fill="none" stroke="#e8c95a" stroke-width="2" stroke-linecap="round"><path d="M14 12 a5 5 0 0 1 5 5 v9 a5 5 0 1 1 -5 -5 z"/><path d="M34 12 a5 5 0 0 0 -5 5 v9 a5 5 0 1 0 5 -5 z"/><path d="M14 12 v-3 a3 3 0 0 1 6 0"/><path d="M34 12 v-3 a3 3 0 0 0 -6 0"/></svg>
+<div class="eco-name">AirPods 听音乐</div>
+<span class="eco-tag">音乐</span>
+</div>
+<div class="eco-cell" style="animation-delay:0.75s">
+<svg viewBox="0 0 48 48" fill="none" stroke="#e8c95a" stroke-width="2" stroke-linecap="round"><rect x="10" y="9" width="28" height="20" rx="2"/><path d="M5 36 h38 l-3 5 H8 z"/></svg>
+<div class="eco-name">MacBook 电脑办公</div>
+<span class="eco-tag">办公</span>
+</div>
+<div class="eco-cell" style="animation-delay:1.05s">
+<svg viewBox="0 0 48 48" fill="none" stroke="#e8c95a" stroke-width="2" stroke-linecap="round"><rect x="6" y="12" width="36" height="24" rx="3"/><line x1="6" y1="20" x2="42" y2="20"/><path d="M31 29 a5 5 0 0 1 0 5 M35.5 26.5 a9 9 0 0 1 0 10" stroke-width="1.8"/></svg>
+<div class="eco-name">Apple Pay 购物付款</div>
+<span class="eco-tag">付款</span>
+</div>
+</div>
+</div>
+<div class="stage-inner" id="stageInner">
+<div class="stage-year" id="stageYear">1963</div>
+<div class="stage-loc" id="stageLoc">新泽西州 · 油罐区</div>
+<h2 class="stage-head" id="stageHead">海水冒充的沙拉油</h2>
+<p class="stage-note" id="stageNote"></p>
+</div>
+</div>
+
+<div class="choices" id="choices">
+<div class="q" id="choicesQ">— 做 决 定 的 时 刻 —</div>
+<div id="choiceList"></div>
+</div>
+
+<div class="dialogue" id="dialogue">
+<span class="speaker narrator" id="speaker">旁白</span>
+<p class="dlg-text" id="dlgText"></p>
+<span class="dlg-next" id="dlgNext">▼ 点击继续</span>
+</div>
+</section>
+
+<!-- ================= ENDING OVERLAY ================= -->
+<div class="overlay" id="endingOverlay">
+<p class="ov-kicker">假 如 的 世 界 线</p>
+<h2 class="ov-title" id="endTitle"></h2>
+<p class="ov-count" id="endCount"></p>
+<div class="ov-body" id="endBody"></div>
+<div class="lesson">
+<div class="lesson-label">这 一 课</div>
+<p id="endLesson"></p>
+</div>
+<div class="ov-actions">
+<button class="btn-primary" id="backToForkBtn">回到岔路口，重新选择</button>
+<button class="btn-ghost" id="endToCoverBtn">返回目录</button>
+</div>
+</div>
+
+<!-- ================= CONCLUSION OVERLAY ================= -->
+<div class="overlay" id="conclusionOverlay">
+<p class="ov-kicker">历 史 的 真 实 结 局</p>
+<h2 class="ov-title" id="conclTitle">本章结论</h2>
+<p class="ov-count" id="conclCount"></p>
+<p class="conclusion-text" id="conclMain">恐慌定价的是一次性的窟窿，他买下的是毫发无损的品牌。值不值得抄底，不只看股价，还看顾客群还在不在。</p>
+<p class="conclusion-second" id="conclSecond" style="display:none"></p>
+<div class="fact-block" id="conclFact" style="display:none">
+<div class="fact-title" id="conclFactTitle">史实 · 他当年是怎么估值的</div>
+<p id="conclFactText"></p>
+</div>
+<p class="source-line" id="conclSource">史实来源：伯克希尔哈撒韦 1994 年股东信及公开报道（骗贷约 1.8 亿美元、51 家机构、运通以 6,000 万美元和解、巴菲特投入合伙基金近四成资金约 1,300 万美元）。</p>
+<div class="ov-actions">
+<button class="btn-primary" id="toEndBtn">看看我的结局收集</button>
+</div>
+</div>
+
+<!-- ================= END SCREEN ================= -->
+<div class="overlay" id="endOverlay">
+<p class="ov-kicker" id="endKicker">第 一 章 · 完</p>
+<h2 class="ov-title" id="endScreenTitle">你走完了巴菲特的真实路线</h2>
+<div class="end-dots" id="endDots"></div>
+<p class="ov-count" id="endScreenCount" style="margin-bottom:8px"></p>
+<p id="endScreenMsg" style="font-size:15px;line-height:1.9;color:var(--ink);text-align:center;margin:0 0 6px"></p>
+<p id="endNote" style="display:none;font-size:13.5px;line-height:1.9;color:var(--ink-dim);text-align:center;margin:10px 0 0"></p>
+<div class="ov-actions" style="margin-top:18px">
+<button class="btn-primary" id="replayBtn">再玩一次</button>
+<button class="btn-ghost" id="collectBtn">回到岔路口，收集其他结局</button>
+<button class="btn-ghost" id="finalToCoverBtn">返回目录</button>
+</div>
+<p class="teaser" id="endTeaser">下一章 · <b>巴菲特与他的可口可乐（1988）</b> 已上线</p>
+<div class="finale" id="endFinale" style="display:none">
+<div class="finale-title">收 官 对 照 · 四 章 ， 四 把 尺</div>
+<p><b>第一章</b>，看顾客还在不在。</p>
+<p><b>第二章</b>，看护城河还在不在。</p>
+<p><b>第三章</b>，买和卖用同一把估值的尺。</p>
+<p><b>第四章</b>，看能力圈能不能扩大。</p>
+</div>
+<div class="cover-footer" style="margin-top:18px">
+YIS 全球金融与投资挑战<br />
+报名截止 <b>2026 年 12 月 7 日</b> · 选拔轮 <b>2026 年 12 月 13 日</b>
+</div>
+</div>
+
+<!-- ================= UNLOCK OVERLAY ================= -->
+<div class="overlay" id="unlockOverlay">
+<div class="unlock-box">
+<p class="ov-kicker">尚 未 开 放</p>
+<h2 class="ov-title" id="unlockTitle">本章尚未开放</h2>
+<p class="unlock-date" id="unlockDate"></p>
+<input class="unlock-input" id="unlockInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" placeholder="口令" aria-label="解锁口令" />
+<p class="unlock-err" id="unlockErr"></p>
+<div class="ov-actions">
+<button class="btn-primary" id="unlockGoBtn">解锁本章</button>
+<button class="btn-ghost" id="unlockCancelBtn">先等等</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ---------- Script data (verbatim) ---------- */
+var SCENES = {
+s1: {
+mood: "panic", year: "1963", loc: "新泽西州 · 油罐区", head: "海水冒充的沙拉油",
+note: "一场骗局，正在把一家百年公司拖下水。",
+lines: [
+{ sp: "旁白", text: "1963 年 11 月，新泽西州的油罐区。"},
+{ sp: "旁白", text: "油商德安吉利斯的油罐里，装的不是沙拉油——是海水，上面漂着薄薄一层油。"},
+{ sp: "旁白", text: "他凭着这些不存在的库存，从 51 家机构骗贷约 1.8 亿美元。仓单上的油，比当时全美国的库存还多。"}
+],
+next: "s2"
+},
+s2: {
+mood: "panic", year: "1963", loc: "华尔街 · 交易大厅", head: "股价腰斩",
+note: "交易员们正在夺路而逃。",
+chart: true,
+lines: [
+{ sp: "旁白", text: "为仓单背书的，是美国运通的子公司。"},
+{ sp: "旁白", text: "骗局穿帮，索赔超过 1.5 亿美元——几乎等于美国运通的全部市值。"},
+{ sp: "旁白", text: "股价从 60 多美元一路跌到 35 美元。"},
+{ sp: "交易员", text: "运通可能要完了，平仓离场吧！"}
+],
+next: "s3"
+},
+s3: {
+mood: "office", year: "1964", loc: "奥马哈 · 办公室", head: "所有人都在问赔多少",
+note: "而 33 岁的巴菲特，想问另一个问题。",
+lines: [
+{ sp: "合伙人", text: "沃伦，美国运通的股价又跌了。你真在考虑买它？"},
+{ sp: "巴菲特", text: "所有人都在问“它要赔多少钱”。"},
+{ sp: "巴菲特", text: "但我还想知道，它的生意，还在吗？"},
+{ sp: "旁白", text: "现在，你就是 33 岁的巴菲特。第一步，你打算怎么查？"}
+],
+decision: "d1"
+},
+s4: {
+mood: "warm", year: "1964", loc: "餐厅 · 银行柜台", head: "顾客，还在",
+note: "丑闻上了头条，生意照常营业。",
+lines: [
+{ sp: "旁白", text: "你走进一家家餐厅，站在收银台旁边看。"},
+{ sp: "巴菲特", text: "这桌刷的运通卡。那桌也是。"},
+{ sp: "旁白", text: "银行柜台前，买旅行支票的人排着队——和丑闻之前没什么两样。"},
+{ sp: "巴菲特", text: "恐慌伤到了股价，但品牌和生意还在。"},
+{ sp: "旁白", text: "调查结束。回到办公室，合伙人盯着你：买多少？"}
+],
+decision: "d2"
+},
+s5: {
+mood: "rising", year: "1966", loc: "两年多以后", head: "股价翻了一倍以上",
+note: "历史，在这一章写下了真实的结局。",
+lines: [
+{ sp: "巴菲特", text: "就这么定。买进 5% 以上的股份。"},
+{ sp: "旁白", text: "这是他当时最大的一笔投资。随后两年多，美国运通股价翻了一倍以上。"},
+{ sp: "旁白", text: "历史，在这一章写下了真实的结局。"}
+],
+next: "conclusion"
+}
+};
+
+var DECISIONS = {
+d1: {
+scene: "s3",
+choices: [
+{ letter: "A", text: "跟着市场走：太危险，不碰", ending: "e1"},
+{ letter: "B", text: "先看报表：把年报和新闻翻个遍", ending: "e2"},
+{ letter: "C", text: "到现场调研，看看消费者用的银行卡和支票来自哪里", next: "s4"}
+]
+},
+d2: {
+scene: "s4",
+choices: [
+{ letter: "A", text: "先买 2% 吧，65 万美元", ending: "e3"},
+{ letter: "B", text: "40% 吧，1,300 万美元", next: "s5"},
+{ letter: "C", text: "借钱，全押", ending: "e4"}
+]
+}
+};
+
+var ENDINGS = {
+e1: {
+title: "结局 · 擦肩而过",
+paras: ["你选择了安全。接下来，美国运通谈妥 6,000 万美元和解，股价悄悄收复失地，两年多翻了一倍以上——与你无关。"],
+lesson: "恐慌时不行动，代价是错过。‘不碰’也是一种决策。"
+},
+e2: {
+title: "结局 · 犹豫之间",
+paras: [
+"报表会告诉你：或有负债 1.5 亿美元、索赔缠身、前途未卜。",
+"但报表不能告诉你：现在，运通还有多少市场份额，还有多少人在用运通卡消费。",
+"你犹豫了三个月。等消息明朗，股价已经涨回去了。"
+],
+lesson: "有些问题，报表回答不了。品牌活着没有，要去现场看。"
+},
+e3: {
+title: "结局 · 浅尝辄止",
+paras: ["股价后来翻了一倍以上。你的 2% 仓位也跟着翻倍——一笔不算大的收益，但你只承担了与当时认知相称的风险。"],
+lesson: "巴菲特敢在别人恐慌时贪婪，是因为他先跨越了恐慌背后的信息差，才敢押上 40%。在迷雾没有破开之前，保守决策才是对的。"
+},
+e4: {
+title: "结局 · 危险的豪赌",
+paras: [
+"你也许是对的。但借来的钱有还款日，股价没有反弹日程表。",
+"接下来股价继续探底时，杠杆会先把你请出牌桌——对错，都轮不到你见证。"
+],
+lesson: "巴菲特一生不用杠杆豪赌：先活下来，才有资格等价值兑现。"
+},
+e5: { title: "结局 · 真实结局"}
+};
+
+/* ---------- Chapter 2 (Coca-Cola) script data ---------- */
+var CH4_SCENES = {
+s1: {
+mood: "cold", year: "1988", loc: "序幕 · 股灾之后", head: "没人多看一眼的股票",
+note: "股灾过去一年，角落里躺着一只被遗忘的股票。",
+lines: [
+{ sp: "旁白", visual: "dow", text: "1987 年 10 月 19 日，“黑色星期一”——道琼斯指数一天跌去 22.6%，创下史上最大的单日跌幅。"},
+{ sp: "旁白", visual: "funds", text: "一年过去，市场缓过气来，资金涌向更多新概念的题材：杠杆收购、垃圾债券、生物科技。投资者认为，它们更能讲故事，有更多想象空间去提升未来估值。"},
+{ sp: "旁白", visual: null, text: "角落里躺着一只没人多看的股票：可口可乐。从股灾到现在，它累计跌了约三成，到现在也没爬回来。"}
+],
+next: "s2"
+},
+s2: {
+mood: "office", year: "1988", loc: "奥马哈 · 办公室", head: "一家卖糖水的？",
+note: "所有人都在问：它还能增长吗？",
+lines: [
+{ sp: "合伙人", text: "沃伦，你在看可口可乐？一家卖糖水的。美国人还能喝多少可乐？"}
+],
+decision: "d1"
+},
+s2b: {
+mood: "warm", year: "1988", loc: "奥马哈 · 办公室", head: "全世界的小卖部",
+note: "他的回答，只有一句话。",
+visual: "globe",
+lines: [
+{ sp: "巴菲特", text: "它如果能被分销到全世界，让每个小卖部都摆上这瓶红色糖水，那它的估值增长速度可能就超乎想象了。"}
+],
+next: "s3"
+},
+s3: {
+mood: "steady", year: "1994", loc: "1988 — 1994 · 持续买入", head: "一直买到 1994 年",
+note: "股价涨了，他还在买。",
+lines: [
+{ sp: "旁白", text: "1988 年，你开始买入。股价涨了，你还在买。1989 年，买；一直买到 1994 年。"},
+{ sp: "旁白", text: "累计 13 亿美元，4 亿股——将近可口可乐一成的股份。股东信里，你写下一句话：“我们最喜欢的持有期限，是永远。”"},
+{ sp: "旁白", text: "几年过去，股价已经是买入价的好几倍，市盈率高得吓人，分析师年年喊贵。这天，合伙人把报表推到你面前——"}
+],
+decision: "d2"
+},
+s4: {
+mood: "rising", year: "2023", loc: "三十多年后", head: "永远，是多久",
+note: "时间，给出了最后的答案。",
+lines: [
+{ sp: "旁白", text: "你一股没卖。三十多年过去，这笔持仓市值约 250 亿美元。"},
+{ sp: "旁白", text: "仅 2023 年一年，它送回的股息就有 7.36 亿美元——相当于当年全部本金的一半还多。"},
+{ sp: "巴菲特", text: "人们总问我什么时候卖。答案我在 1988 年就写下了：我们最喜欢的持有期限，是永远。"}
+],
+next: "conclusion"
+}
+};
+
+var CH4_DECISIONS = {
+d1: {
+scene: "s2",
+q: "— 假如你是巴菲特，你会怎么回应？ —",
+choices: [
+{ letter: "A", text: "跟着热点走：追杠杆收购、垃圾债券、生物科技这些能讲故事的题材", ending: "e1"},
+{ letter: "B", text: "现金为王：等海外销售链搭建好再投", ending: "e2"},
+{ letter: "C", text: "就买可口可乐：有全世界的小卖部保证可乐的销量", next: "s2b"}
+]
+},
+d2: {
+scene: "s3",
+choices: [
+{ letter: "A", text: "落袋为安：涨了这么多倍，全卖了", ending: "e3"},
+{ letter: "B", text: "卖一半：剩下的算白赚的，心里踏实", ending: "e4"},
+{ letter: "C", text: "一股不卖：股息留下，股份也留下", next: "s4"}
+]
+}
+};
+
+var CH4_ENDINGS = {
+e1: {
+title: "结局 · 热闹散场",
+paras: [
+"【假如】热点轮了一茬又一茬。并购潮退去的时候，你的组合也跟着退了潮。",
+"三十年后回头看，那一年最“无聊”的股票涨了几十倍——只是股东名单里，没有你。"
+],
+lesson: "市场永远有更动听的故事。就像风一样，来得快，去得也快。"
+},
+e2: {
+title: "结局 · 等来的更贵",
+paras: [
+"【假如】你决定等——等海外销售链一条条搭起来，等“全世界的小卖部”从想象变成财报上的数字。",
+"可等你觉得链搭好了、可以投了，股价和估值也跟着上去了。当年那个从股灾累计跌了约三成的低位，再也没有回来。"
+],
+lesson: "当公司的估值想象空间已经不大的时候，太贵了就是太贵了，即便是伟大的公司。"
+},
+e3: {
+title: "结局 · 卖在山腰",
+paras: [
+"【假如】你卖了，赚了一大笔，报纸夸你英明。此后三十年，它又涨了十几倍，每年还送来几亿美元股息——送给别人。",
+"你赢了一次判断，少赚了三十年的复利。"
+],
+lesson: "最容易卖出伟大公司的时刻，恰恰是它看起来最贵的时刻。但公司是否伟大，还是经过了时间的验证才能知晓。"
+},
+e4: {
+title: "结局 · 半途的心安",
+paras: [
+"【假如】卖掉一半，你睡了个好觉。剩下一半继续涨，你安慰自己：还好，留了一半。",
+"可每次它创新高，你都要重新心痛一次。心安是真的，代价也是真的。"
+],
+lesson: "减持买的是心安，标价是复利的一半。想清楚自己买的到底是什么，再动手。"
+},
+e5: { title: "结局 · 真实结局"}
+};
+
+/* ---------- Chapter 3 (PetroChina) script data ---------- */
+var CH3_SCENES = {
+s1: {
+mood: "office", year: "2003", loc: "奥马哈 · 书房", head: "没见一面，只读了年报",
+note: "他的桌上没有研报，没有路演，只有一本年报。",
+lines: [
+{ sp: "旁白", text: "2003 年，油价还在低位，市场对中国国企股避之不及：一家中国石油公司，市值只有约 370 亿美元。"},
+{ sp: "旁白", text: "巴菲特的桌上没有研报，没有路演，只有一本年报。"},
+{ sp: "交易员", text: "中国股票？水太深，谁碰谁倒霉。"},
+{ sp: "巴菲特", text: "先不听故事。年报数字，会更客观一些。"}
+],
+next: "s2"
+},
+s2: {
+mood: "steady", year: "2003", loc: "奥马哈 · 书房", head: "两个数字，一条线",
+note: "他在纸上，写下了自己的估值。",
+lines: [
+{ sp: "旁白", text: "他翻开年报，在两个数字下面画了线：分红率约 45%；股价是上一年利润的 3 倍左右。"},
+{ sp: "旁白", text: "然后，他在纸上写下一个数：1,000 亿美元。"},
+{ sp: "巴菲特", text: "市场给它定价 370 亿。我算出来，是 1,000 亿。"},
+{ sp: "旁白", text: "现在，你就是 2003 年的巴菲特。"}
+],
+decision: "d1"
+},
+s3: {
+mood: "steady", year: "2003", loc: "买入 · 持有", head: "4.88 亿美元，1.3% 的股份",
+note: "没见到管理层，没去现场。",
+lines: [
+{ sp: "旁白", text: "2002–2003 年，伯克希尔以 4.88 亿美元买入中石油 1.3% 的股份。"},
+{ sp: "旁白", text: "没见到管理层，没去现场。"},
+{ sp: "旁白", text: "几年过去，油价涨了，储量也涨了。"}
+],
+next: "s4"
+},
+s4: {
+mood: "tense", year: "2007", loc: "2007 · 重新估算", head: "价格追上了价值",
+note: "他又拿起那把尺子，重新量了一遍。",
+visual: "petro",
+lines: [
+{ sp: "旁白", text: "2007 年，中石油市值涨到 2,750 亿美元。"},
+{ sp: "旁白", text: "他重新算了一遍：油价和储量推高了它的价值，但和其他石油巨头相比，价格已经追上了他重新估算的价值。"}
+],
+decision: "d2"
+},
+s5: {
+mood: "rising", year: "2007", loc: "2007 · 全部卖出", head: "40 亿美元落袋",
+note: "同一把尺子，量完了这一程。",
+lines: [
+{ sp: "旁白", text: "你全部卖出了。4.88 亿美元，变成 40 亿美元落袋——光税，就交了 12 亿美元。"},
+{ sp: "旁白", text: "历史，在这一章写下了真实的结局。"}
+],
+next: "conclusion"
+}
+};
+
+var CH3_DECISIONS = {
+d1: {
+scene: "s2",
+q: "— 你会怎么判断这家公司？ —",
+choices: [
+{ letter: "A", text: "先等等：不见到管理层，心里没底", ending: "e1"},
+{ letter: "B", text: "等大家都看好再说", ending: "e2"},
+{ letter: "C", text: "就读年报：自己算估值", next: "s3"}
+]
+},
+d2: {
+scene: "s4",
+q: "— 估值到了，卖不卖？ —",
+choices: [
+{ letter: "A", text: "全部卖出：价格已经追上了重新估算的价值", next: "s5"},
+{ letter: "B", text: "再等等：A 股上市，冲万亿市值", ending: "e3"},
+{ letter: "C", text: "卖一半，留一半看", ending: "e4"}
+]
+}
+};
+
+var CH3_ENDINGS = {
+e1: {
+title: "结局 · 依靠见面",
+paras: ["【假如】你等了一年又一年，始终没等到那次见面。等你终于放心时，它的价格已经翻了几倍。"],
+lesson: "年报是公开的，人人可读，先尽可能地从公开信息为股票市值做评估，别太寄望于获得管理层会议等内部信息做决策，即便你是巴菲特。"
+},
+e2: {
+title: "结局 · 等大家都看好",
+paras: ["【假如】2007 年，所有人都在谈论它，你终于敢买了——买入价，差不多正是巴菲特卖出的价格。"],
+lesson: "等共识形成，折扣就没了。便宜，只存在于没人愿意看的时候。"
+},
+e3: {
+title: "结局 · 贪最后一程",
+paras: ["【假如】2007 年 11 月 5 日，中石油 A 股上市，市值一度冲破 1 万亿美元——然后一路跌去九成多。"],
+lesson: "不一定要执着于买在底，卖在顶。到达估值时不走，之后的涨幅就有更大的回撤在等着你来还。"
+},
+e4: {
+title: "结局 · 卖一半",
+paras: ["【假如】卖掉的一半落袋为安，留下的一半，陪它坐完了过山车。"],
+lesson: "纪律执行一半，等于没执行。留下的一半，赌的已经不是价值，是“还能更高”。"
+},
+e5: { title: "结局 · 真实结局"}
+};
+
+/* ---------- Chapter 4 (Apple) script data ---------- */
+var APPLE_SCENES = {
+s1: {
+mood: "tech", year: "2016", loc: "第四章 · 巴菲特与他的苹果", head: "85 岁那年，他改了坚持几十年的主意",
+note: "2016 · 苹果",
+lines: [
+{ sp: "旁白", text: "几十年里，巴菲特对科技股只有一句话：不懂的不碰——不在能力圈里。"},
+{ sp: "旁白", text: "2016 年，苹果因为 iPhone 增长担忧被市场冷落，市盈率跌到约 10 倍。"},
+{ sp: "交易员", text: "现在市场上有这么多手机品牌，恐怕苹果很难恢复原来的市场份额了"},
+{ sp: "旁白", text: "就在这时，一份持仓报告放到了他的桌上：伯克希尔已经买入约 10 亿美元苹果股票。下单的不是他——是他手下的一位投资经理。"}
+],
+next: "s2"
+},
+s2: {
+mood: "tech", year: "2016", loc: "奥马哈", head: "先别急着卖",
+note: "2016 · 奥马哈",
+lines: [
+{ sp: "巴菲特", text: "先别急着卖。我先看看，这到底是家什么公司。"},
+{ sp: "旁白", visual: "ecosystem", text: "他自己用的，还是用了很多年的翻盖手机。但他说过，看懂一家公司，不需要先成为它的用户——要看的是用户为什么离不开它，用户粘性有多强。"},
+{ sp: "巴菲特", text: "这不像普通的科技公司。这像可乐，总能在各种各样的场景里看见它的产品被使用。"}
+],
+decision: "d1"
+},
+s3: {
+mood: "tech", year: "2016", loc: "亲自接手", head: "2016–2018",
+note: "买入 · 加仓 / 累计投入约 360 亿美元",
+lines: [
+{ sp: "旁白", text: "研究完，他亲自接手：2016 到 2018 年，伯克希尔累计投入约 360 亿美元。其间 iPhone“见顶论”几次登上头条，股价几度回落，他坚信自己的估值模型，照买不误。"}
+],
+decision: "d2"
+},
+s4: {
+mood: "rising", year: "2023", loc: "2023 年末", head: "一生最赚钱的一笔投资",
+note: "占伯克希尔股票组合的一半。",
+lines: [
+{ sp: "旁白", text: "到 2023 年末，这笔持仓市值 1,743 亿美元，占伯克希尔股票组合的一半，成为他一生最赚钱的一笔投资。"},
+{ sp: "旁白", text: "他后来这样评价苹果——"},
+{ sp: "巴菲特", text: "可能是我所知道的世界上最好的生意。"}
+],
+next: "conclusion"
+}
+};
+
+var APPLE_DECISIONS = {
+d1: {
+scene: "s2",
+q: "— 桌上这笔“破例”的持仓，怎么办？ —",
+choices: [
+{ letter: "A", text: "立刻卖掉：纪律大于一切，能力圈外一股不留", ending: "e1"},
+{ letter: "B", text: "留着但不管：手下买的，让他们负责", ending: "e2"},
+{ letter: "C", text: "自己重新研究：先看懂，再决定", next: "s3"}
+]
+},
+d2: {
+scene: "s3",
+q: "— 2018 年底，股价从高点回落约三成，仓位已经很大了，还加吗？ —",
+choices: [
+{ letter: "A", text: "落袋为安：先卖一部分，锁住利润", ending: "e3"},
+{ letter: "B", text: "一股不加：360 亿够多了，集中度太吓人", ending: "e4"},
+{ letter: "C", text: "继续买：按看懂的程度下注", next: "s4"}
+]
+}
+};
+
+var APPLE_ENDINGS = {
+e1: {
+title: "结局 · 纪律大于一切",
+paras: ["你守住了几十年的纪律，也错过了他一生最大的一笔盈利。"],
+lesson: "能力圈是用来保护你的，不是用来关住你的。边界几十年不动，有时不是纪律，是几十年没再学习。"
+},
+e2: {
+title: "结局 · 放着不管",
+paras: ["仓位一直只有那 10 亿。涨起来你赶紧跑，跌下去你先慌——因为看懂的人不是你。"],
+lesson: "别人看懂，不等于你看懂。没有自己的判断，就难以稳定做决策。"
+},
+e3: {
+title: "结局 · 见好就收",
+paras: ["你卖掉的那部分，后来再也没有便宜买回来。"],
+lesson: "锁定了利润就意味着交易出未来的增长，不必太在意没有卖在顶，拓宽学习的边界，或许还有更多的机会。"
+},
+e4: {
+title: "结局 · 重注未满",
+paras: ["你留住了仓位，却给确信度设了上限。"],
+lesson: "这也是源于你对苹果生态系统和市场需求认识的局限，通过持续的深度学习与了解，你能对自己的仓位安排更有自信。"
+},
+e5: { title: "结局 · 真实结局"}
+};
+
+/* ---------- Chapter registry ---------- */
+var CHAPTERS = {
+"1": {
+name: "第一章 · 别人恐慌的美国运通",
+first: "s1",
+scenes: SCENES, decisions: DECISIONS, endings: ENDINGS,
+endKicker: "第 一 章 · 完",
+conclMain: "恐慌定价的是一次性的窟窿，他买下的是毫发无损的品牌。值不值得抄底，不只看股价，还看顾客群还在不在。",
+conclSecond: "",
+source: "史实来源：伯克希尔哈撒韦 1994 年股东信及公开报道（骗贷约 1.8 亿美元、51 家机构、运通以 6,000 万美元和解、巴菲特投入合伙基金近四成资金约 1,300 万美元）。",
+teaser: "下一章 · <b>巴菲特与他的可口可乐（1988）</b> 已上线",
+allMsg: "真实路线和四条「假如」的世界线，你都走过了一遍。恐慌里该看什么，你已经替 33 岁的巴菲特验证过了。"
+},
+"2": {
+name: "第二章 · 巴菲特与他的可口可乐",
+first: "s1",
+scenes: CH4_SCENES, decisions: CH4_DECISIONS, endings: CH4_ENDINGS,
+endKicker: "第 二 章 · 完",
+conclMain: "护城河负责赚钱，时间负责复利。你要做的，是选对之后拿得住。",
+conclSecond: "伟大的公司不需要频繁交易。买入时看护城河，只要护城河依然稳固，时间会给予复利的回报。",
+source: "史实来源：伯克希尔哈撒韦 1988 年、2023 年股东信及公开报道（1988–1994 年累计买入可口可乐约 13 亿美元、4 亿股，至今一股未卖；持仓市值约 250 亿美元；2023 年股息 7.36 亿美元，约为总成本的 57%）。",
+teaser: "下一章 · <b>别人不敢碰的中国石油（2003）</b> 已上线",
+allMsg: "真实路线和四条「假如」的世界线，你都走过了一遍。选对之后拿得住——这一课，你已经替 58 岁的巴菲特验证过了。"
+},
+"3": {
+name: "第三章 · 别人不敢碰的中国石油",
+first: "s1",
+scenes: CH3_SCENES, decisions: CH3_DECISIONS, endings: CH3_ENDINGS,
+endKicker: "第 三 章 · 完",
+conclMain: "买入和卖出，用的是同一把尺子。远低于价值时买，到达价值时走，不贪最后一程。",
+conclSecond: "",
+factTitle: "史实 · 他当年是怎么估值的",
+factText: "巴菲特后来受访时说：他先不看价格。年报里写清了中石油的油气储量、产量、炼化和化工业务，他按储量与产量估算这家公司未来能产生的现金流，先写下自己的估值：约 1,000 亿美元——然后才去看股价：370 亿。他还算过一笔对照账：中石油的产量约占全球石油产量的 3%，买入价却只有上一年利润的约 3 倍，而欧美石油巨头的利润倍数高得多。学术上，这叫内在价值估值：用公开披露的资产与盈利先独立算出公司值多少，再拿价格来比——价差，就是安全边际。",
+source: "事实来源：伯克希尔·哈撒韦 2007 年股东信。",
+teaser: "下一章 · <b>巴菲特与他的苹果（2016）</b> 已上线",
+endNote: "第二章里“永远不卖”，是因为价值一直在长；这一章“全部卖出”，是因为价格追上了价值。拿得住和放得下，用的是同一把尺子。",
+allMsg: "真实路线和四条「假如」的世界线，你都走过了一遍。买入和卖出用同一把尺子——这一课，你已经替巴菲特验证过了。"
+},
+"4": {
+name: "第四章 · 巴菲特与他的苹果",
+first: "s1",
+scenes: APPLE_SCENES, decisions: APPLE_DECISIONS, endings: APPLE_ENDINGS,
+endKicker: "第 四 章 · 完",
+conclTitle: "故事的结局 · 历史的答案",
+conclMain: "能力圈不是画地为牢。没看懂时绝不出手，执意看懂，85 岁学习也不会迟。",
+conclSecond: "",
+factTitle: "史实 · 这笔投资是怎么开始的",
+factText: "最初那笔约 10 亿美元，是他手下的投资经理在 2016 年初买的，巴菲特后来在股东大会上公开承认了这一点；他本人当时用的还是翻盖手机——看懂一家公司，和用不用它的产品，是两回事。",
+source: "事实来源：伯克希尔·哈撒韦历年年报与股东信、巴菲特 2017 年股东大会发言。",
+teaser: "",
+finale: true,
+allMsg: "真实路线和四条「假如」的世界线，你都走过了一遍。能力圈能不能扩大——这一课，你已经替 85 岁的巴菲特验证过了。"
+}
+};
+
+/* ---------- Chapter unlock (Beijing date + passcode) ---------- */
+var UNLOCK_DATES = { "1": "2026-12-03", "2": "2026-12-04", "3": "2026-12-05", "4": "2026-12-06" };
+var UNLOCK_LABELS = { "1": "12 月 3 日开放", "2": "12 月 4 日开放", "3": "12 月 5 日开放", "4": "12 月 6 日开放" };
+var UNLOCK_CODES = { "1": "1203", "2": "1988", "3": "PetroChina", "4": "85" };
+var MASTER_CODE = "1956";
+var NEXT_NAMES = { "2": "巴菲特与他的可口可乐（1988）", "3": "别人不敢碰的中国石油（2003）", "4": "巴菲特与他的苹果（2016）" };
+var unlockStore = {};
+try { unlockStore = JSON.parse(localStorage.getItem("buffett-ch-unlocks-v1") || "{}") || {}; } catch (e) { unlockStore = {}; }
+function saveUnlockStore() { try { localStorage.setItem("buffett-ch-unlocks-v1", JSON.stringify(unlockStore)); } catch (e) {} }
+function beijingToday() {
+var d = new Date(Date.now() + 8 * 3600 * 1000);
+function p(n) { return (n < 10 ? "0" : "") + n; }
+return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+}
+function isUnlocked(ch) {
+return beijingToday() >= UNLOCK_DATES[ch] || !!unlockStore.master || !!unlockStore[ch];
+}
+function refreshChapterLocks() {
+var btns = document.querySelectorAll(".chapter");
+for (var i = 0; i < btns.length; i++) {
+var ch = btns[i].getAttribute("data-ch");
+var open = isUnlocked(ch);
+btns[i].classList.toggle("playable", open);
+btns[i].classList.toggle("locked", !open);
+var tag = btns[i].querySelector(".tag");
+if (tag) tag.textContent = open ? "开始故事" : UNLOCK_LABELS[ch];
+}
+}
+var pendingUnlockCh = null;
+function openUnlockPrompt(ch) {
+pendingUnlockCh = ch;
+$("unlockTitle").textContent = CHAPTERS[ch].name;
+$("unlockDate").textContent = "本章将于 " + UNLOCK_LABELS[ch].replace("开放", "") + " 正式开放。等不及的话，输入老师公布的口令可以提前打开。";
+$("unlockErr").textContent = "";
+$("unlockInput").value = "";
+$("unlockOverlay").classList.add("show");
+setTimeout(function () { try { $("unlockInput").focus(); } catch (e) {} }, 60);
+}
+function closeUnlockPrompt() {
+$("unlockOverlay").classList.remove("show");
+pendingUnlockCh = null;
+}
+function tryUnlock() {
+if (!pendingUnlockCh) return;
+var code = $("unlockInput").value.trim().toLowerCase();
+var ch = pendingUnlockCh;
+if (code === MASTER_CODE.toLowerCase()) {
+unlockStore.master = true;
+saveUnlockStore();
+refreshChapterLocks();
+closeUnlockPrompt();
+startChapter(ch);
+return;
+}
+if (code === UNLOCK_CODES[ch].toLowerCase()) {
+unlockStore[ch] = true;
+saveUnlockStore();
+refreshChapterLocks();
+closeUnlockPrompt();
+startChapter(ch);
+return;
+}
+$("unlockErr").textContent = "口令不对，再想想——等到开放日，本章会自动打开。";
+}
+
+/* ---------- State ---------- */
+var collectedByCh = { "1": {}, "2": {}, "3": {}, "4": {} }; // per-chapter endingId -> true
+var collected = collectedByCh["1"];
+var activeCh = "1";
+var currentScene = null;
+var lineIdx = 0;
+var typing = null; // interval id
+var fullText = "";
+var currentDecision = null;
+var lastDecision = null; // decision we came from (for ending -> back)
+
+/* ---------- Elements ---------- */
+var $ = function (id) { return document.getElementById(id);};
+var coverEl = $("cover"), gameEl = $("game");
+var stageEl = $("stage"), stageInner = $("stageInner"), stageChart = $("stageChart");
+var stageDow = $("stageDow"), stageFunds = $("stageFunds"), stageGlobe = $("stageGlobe"), stagePetro = $("stagePetro"), stageEco = $("stageEco");
+var stageYear = $("stageYear"), stageLoc = $("stageLoc"), stageHead = $("stageHead"), stageNote = $("stageNote");
+var speakerEl = $("speaker"), dlgText = $("dlgText"), dlgNext = $("dlgNext"), dialogueEl = $("dialogue");
+var choicesEl = $("choices"), choiceList = $("choiceList");
+var badge = $("endingsBadge");
+
+function showScreen(which) {
+coverEl.classList.toggle("active", which === "cover");
+gameEl.classList.toggle("active", which === "game");
+}
+function hideOverlays() {
+["endingOverlay", "conclusionOverlay", "endOverlay", "unlockOverlay"].forEach(function (id) { $(id).classList.remove("show");});
+}
+function updateBadge() {
+var n = Object.keys(collected).length;
+badge.textContent = "结局 " + n + "/5";
+}
+
+/* ---------- Typewriter ---------- */
+function stopTyping() { if (typing) { clearInterval(typing); typing = null;}}
+function typeLine(text) {
+stopTyping();
+fullText = text;
+dlgText.textContent = "";
+dlgNext.style.visibility = "hidden";
+var i = 0;
+typing = setInterval(function () {
+i++;
+dlgText.textContent = text.slice(0, i);
+if (i >= text.length) { stopTyping(); dlgNext.style.visibility = "visible";}
+}, 26);
+}
+function isTyping() { return typing!== null;}
+function completeLine() { stopTyping(); dlgText.textContent = fullText; dlgNext.style.visibility = "visible";}
+
+/* ---------- Scene flow ---------- */
+function updateVisual(name) {
+stageChart.classList.toggle("show", name === "chart");
+stageDow.classList.toggle("show", name === "dow");
+stageFunds.classList.toggle("show", name === "funds");
+stageGlobe.classList.toggle("show", name === "globe");
+stagePetro.classList.toggle("show", name === "petro");
+stageEco.classList.toggle("show", name === "ecosystem");
+stageEl.classList.toggle("visual-focus", name === "funds" || name === "ecosystem");
+}
+function setStage(sc) {
+stageEl.className = "stage mood-" + sc.mood;
+updateVisual(sc.chart ? "chart" : (sc.visual || null));
+stageYear.textContent = sc.year;
+stageLoc.textContent = sc.loc;
+stageHead.textContent = sc.head;
+stageNote.textContent = sc.note || "";
+stageInner.style.animation = "none";
+void stageInner.offsetWidth;
+stageInner.style.animation = "";
+}
+function playScene(id) {
+currentScene = SCENES[id];
+currentScene.id = id;
+lineIdx = 0;
+currentDecision = null;
+choicesEl.classList.remove("show");
+setStage(currentScene);
+showLine();
+}
+function showLine() {
+var line = currentScene.lines[lineIdx];
+if ("visual" in line) updateVisual(line.visual);
+speakerEl.textContent = line.sp;
+speakerEl.classList.toggle("narrator", line.sp === "旁白");
+typeLine(line.text);
+}
+function advance() {
+if (choicesEl.classList.contains("show")) return;
+if (isTyping()) { completeLine(); return;}
+lineIdx++;
+if (lineIdx < currentScene.lines.length) { showLine(); return;}
+if (currentScene.decision) { showChoices(currentScene.decision); return;}
+if (currentScene.next === "conclusion") { showConclusion(); return;}
+if (currentScene.next) { playScene(currentScene.next);}
+}
+
+function showChoices(dId) {
+currentDecision = dId;
+var d = DECISIONS[dId];
+$("choicesQ").textContent = d.q || "— 做 决 定 的 时 刻 —";
+choiceList.innerHTML = "";
+d.choices.forEach(function (c) {
+var btn = document.createElement("button");
+btn.className = "choice-btn";
+var seen = c.ending && collected[c.ending];
+if (seen) btn.classList.add("seen");
+btn.innerHTML = '<span class="letter"></span><span class="ctext"></span>' + (seen? '<span class="seen-mark">已见结局</span>': "");
+btn.querySelector(".letter").textContent = c.letter;
+btn.querySelector(".ctext").textContent = c.text;
+btn.addEventListener("click", function (ev) {
+ev.stopPropagation();
+choose(dId, c);
+});
+choiceList.appendChild(btn);
+});
+choicesEl.classList.add("show");
+dlgNext.style.visibility = "hidden";
+}
+function choose(dId, c) {
+choicesEl.classList.remove("show");
+lastDecision = dId;
+if (c.ending) { showEnding(c.ending);}
+else if (c.next) { playScene(c.next);}
+}
+
+/* ---------- Endings ---------- */
+function showEnding(eId) {
+var e = ENDINGS[eId];
+collected[eId] = true;
+updateBadge();
+$("endTitle").textContent = e.title;
+$("endCount").innerHTML = "已收集结局 <b>" + Object.keys(collected).length + " / 5</b>";
+var body = $("endBody");
+body.innerHTML = "";
+e.paras.forEach(function (p) {
+var el = document.createElement("p");
+el.textContent = p;
+body.appendChild(el);
+});
+$("endLesson").textContent = e.lesson;
+$("endingOverlay").classList.add("show");
+}
+function backToFork() {
+$("endingOverlay").classList.remove("show");
+var dId = lastDecision || "d1";
+var sc = SCENES[DECISIONS[dId].scene];
+currentScene = sc; currentScene.id = DECISIONS[dId].scene;
+setStage(sc);
+lineIdx = sc.lines.length - 1;
+var line = sc.lines[lineIdx];
+speakerEl.textContent = line.sp;
+speakerEl.classList.toggle("narrator", line.sp === "旁白");
+stopTyping(); dlgText.textContent = line.text; fullText = line.text;
+showChoices(dId);
+}
+
+/* ---------- Conclusion & end screen ---------- */
+function showConclusion() {
+collected.e5 = true;
+updateBadge();
+var c = CHAPTERS[activeCh];
+$("conclTitle").textContent = c.conclTitle || "本章结论";
+$("conclMain").textContent = c.conclMain;
+var sec = $("conclSecond");
+sec.textContent = c.conclSecond || "";
+sec.style.display = c.conclSecond? "": "none";
+var factEl = $("conclFact");
+if (c.factText) {
+$("conclFactTitle").textContent = c.factTitle || "史实 · 他当年是怎么估值的";
+$("conclFactText").textContent = c.factText;
+factEl.style.display = "";
+} else {
+factEl.style.display = "none";
+}
+$("conclSource").textContent = c.source;
+$("conclCount").innerHTML = "已收集结局 <b>" + Object.keys(collected).length + " / 5</b>";
+$("conclusionOverlay").classList.add("show");
+}
+function showEndScreen() {
+$("conclusionOverlay").classList.remove("show");
+var n = Object.keys(collected).length;
+var dots = $("endDots");
+dots.innerHTML = "";
+["e1", "e2", "e3", "e4", "e5"].forEach(function (id) {
+var i = document.createElement("i");
+if (collected[id]) i.className = "got";
+dots.appendChild(i);
+});
+$("endScreenCount").innerHTML = "已收集结局 <b>" + n + " / 5</b>";
+var c = CHAPTERS[activeCh];
+$("endKicker").textContent = c.endKicker;
+var nextCh = String(Number(activeCh) + 1);
+var hasNext = !c.finale && !!CHAPTERS[nextCh];
+if (hasNext && isUnlocked(nextCh)) {
+$("endTeaser").innerHTML = c.teaser;
+$("endTeaser").classList.add("link");
+} else if (hasNext) {
+$("endTeaser").innerHTML = "下一章 · <b>" + NEXT_NAMES[nextCh] + "</b> · " + UNLOCK_LABELS[nextCh] + "（点击输入口令提前解锁）";
+$("endTeaser").classList.add("link");
+} else {
+$("endTeaser").innerHTML = c.teaser;
+$("endTeaser").classList.remove("link");
+}
+$("endTeaser").style.display = c.finale? "none": "";
+$("endFinale").style.display = c.finale? "": "none";
+$("endScreenTitle").textContent = n >= 5? "五个结局，全部集齐！": "你走完了巴菲特的真实路线";
+$("endScreenMsg").textContent = n >= 5
+? c.allMsg
+: "还有 " + (5 - n) + " 个「假如」结局等你发现——回到岔路口，试试当时其他的选项。";
+var noteEl = $("endNote");
+noteEl.textContent = c.endNote || "";
+noteEl.style.display = c.endNote? "": "none";
+$("collectBtn").style.display = n >= 5? "none": "";
+$("endOverlay").classList.add("show");
+}
+function collectTarget() {
+// Earliest decision point that still has an uncollected ending.
+$("endOverlay").classList.remove("show");
+var order = ["d1", "d2"];
+for (var i = 0; i < order.length; i++) {
+var missing = DECISIONS[order[i]].choices.some(function (c) { return c.ending && !collected[c.ending];});
+if (missing) { backToForkFrom(order[i]); return;}
+}
+backToForkFrom("d2");
+}
+function backToForkFrom(dId) {
+lastDecision = dId;
+var sc = SCENES[DECISIONS[dId].scene];
+currentScene = sc; currentScene.id = DECISIONS[dId].scene;
+setStage(sc);
+lineIdx = sc.lines.length - 1;
+var line = sc.lines[lineIdx];
+speakerEl.textContent = line.sp;
+speakerEl.classList.toggle("narrator", line.sp === "旁白");
+stopTyping(); dlgText.textContent = line.text; fullText = line.text;
+showChoices(dId);
+}
+function restart() {
+hideOverlays();
+playScene(CHAPTERS[activeCh].first);
+}
+function startChapter(n) {
+if (!isUnlocked(n)) { openUnlockPrompt(n); return; }
+activeCh = n;
+var c = CHAPTERS[n];
+SCENES = c.scenes;
+DECISIONS = c.decisions;
+ENDINGS = c.endings;
+collected = collectedByCh[n];
+$("chName").textContent = c.name;
+showScreen("game");
+hideOverlays();
+updateBadge();
+playScene(c.first);
+}
+function goCover() {
+hideOverlays();
+stopTyping();
+refreshChapterLocks();
+showScreen("cover");
+}
+
+/* ---------- Wiring ---------- */
+var chapterBtns = document.querySelectorAll(".chapter");
+for (var bi = 0; bi < chapterBtns.length; bi++) {
+(function (btn) {
+btn.addEventListener("click", function () {
+var ch = btn.getAttribute("data-ch");
+if (isUnlocked(ch)) startChapter(ch);
+else openUnlockPrompt(ch);
+});
+})(chapterBtns[bi]);
+}
+dialogueEl.addEventListener("click", advance);
+stageEl.addEventListener("click", advance);
+$("toCoverBtn").addEventListener("click", goCover);
+$("backToForkBtn").addEventListener("click", backToFork);
+$("endToCoverBtn").addEventListener("click", goCover);
+$("toEndBtn").addEventListener("click", showEndScreen);
+$("replayBtn").addEventListener("click", restart);
+$("collectBtn").addEventListener("click", collectTarget);
+$("finalToCoverBtn").addEventListener("click", goCover);
+$("endTeaser").addEventListener("click", function () {
+var nx = String(Number(activeCh) + 1);
+if (!CHAPTERS[nx] || CHAPTERS[activeCh].finale) return;
+if (isUnlocked(nx)) startChapter(nx);
+else openUnlockPrompt(nx);
+});
+$("unlockGoBtn").addEventListener("click", tryUnlock);
+$("unlockCancelBtn").addEventListener("click", closeUnlockPrompt);
+$("unlockInput").addEventListener("keydown", function (ev) {
+if (ev.key === "Enter") tryUnlock();
+});
+refreshChapterLocks();
+updateBadge();
+})();
+</script>
+</body>
+</html>
